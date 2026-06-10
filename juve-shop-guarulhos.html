@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juve Shop Guarulhos — Loja Oficial de Artigos Esportivos</title>
+<meta name="description" content="A loja oficial do Juventus Guarulhos. Uniformes, bolas, chuteiras e equipamentos para futsal, futebol e treino. Entrega rápida em Guarulhos e região.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grena:#6E1423;
+    --grena-deep:#480C16;
+    --ink:#161215;
+    --bg:#FFFFFF;
+    --bg-alt:#F6F5F3;
+    --line:#E5E1DC;
+    --court:#E8B931;
+    --muted:#7A7370;
+    --radius:2px;
+    --display:'Archivo',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:var(--display);
+    font-variation-settings:'wdth' 100;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  button{font:inherit;cursor:pointer;border:none;background:none}
+  :focus-visible{outline:2px solid var(--grena);outline-offset:3px}
+
+  /* ---------- utilities ---------- */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--grena);
+  }
+  .display{
+    font-variation-settings:'wdth' 122;
+    font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;
+  }
+
+  /* ---------- announcement bar ---------- */
+  .announce{
+    background:var(--grena-deep);color:#fff;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    text-align:center;padding:9px 16px;
+  }
+  .announce strong{color:var(--court);font-weight:600}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{
+    width:34px;height:34px;border-radius:50%;
+    border:2.5px solid var(--grena);
+    display:grid;place-items:center;
+    font-variation-settings:'wdth' 122;font-weight:900;font-size:15px;color:var(--grena);
+  }
+  .logo-type{font-variation-settings:'wdth' 115;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+  .logo-type span{color:var(--grena)}
+  .nav-links{display:flex;gap:32px;font-size:13.5px;font-weight:500}
+  .nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+  .nav-links a:hover{border-color:var(--grena)}
+  .nav-actions{display:flex;align-items:center;gap:18px}
+  .cart-btn{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;
+    border:1.5px solid var(--ink);padding:9px 16px;border-radius:var(--radius);
+    transition:background .2s,color .2s;
+  }
+  .cart-btn:hover{background:var(--ink);color:#fff}
+  .cart-count{
+    background:var(--grena);color:#fff;border-radius:50%;
+    width:18px;height:18px;display:grid;place-items:center;font-size:10px;
+  }
+  .menu-toggle{display:none;font-size:22px;line-height:1}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-court{
+    position:absolute;inset:0;pointer-events:none;opacity:.55;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.15fr .85fr;
+    gap:48px;align-items:center;padding:88px 0 96px;
+  }
+  .hero h1{
+    font-size:clamp(44px,6.4vw,84px);
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--grena)}
+  .hero p{max-width:480px;font-size:16.5px;color:var(--muted);margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;border-radius:var(--radius);
+    font-weight:600;font-size:14px;letter-spacing:.02em;
+    transition:transform .15s,box-shadow .15s,background .2s;
+  }
+  .btn-primary{background:var(--grena);color:#fff}
+  .btn-primary:hover{background:var(--grena-deep);transform:translateY(-1px)}
+  .btn-ghost{border:1.5px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .hero-meta{
+    display:flex;gap:28px;margin-top:44px;
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em;
+  }
+  .hero-meta b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+
+  .hero-card{
+    position:relative;background:var(--bg-alt);border:1px solid var(--line);
+    border-radius:var(--radius);padding:44px 36px 32px;
+  }
+  .hero-card .tag{
+    position:absolute;top:18px;left:18px;
+    background:var(--court);color:var(--ink);
+    font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 10px;border-radius:var(--radius);
+  }
+  .hero-card svg{width:78%;max-width:330px;margin:14px auto 22px}
+  .hero-card-info{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:18px}
+  .hero-card-info h3{font-variation-settings:'wdth' 112;font-weight:750;font-size:16px;text-transform:uppercase}
+  .hero-card-info small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;text-transform:none;margin-top:2px}
+  .price{font-family:var(--mono);font-weight:600;font-size:17px}
+  .price small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;text-align:right}
+
+  /* ---------- categories ---------- */
+  .cats{border-bottom:1px solid var(--line);background:var(--bg)}
+  .cats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .cat{
+    padding:30px 28px;border-left:1px solid var(--line);
+    display:flex;flex-direction:column;gap:4px;position:relative;
+    transition:background .2s;
+  }
+  .cat:first-child{border-left:none}
+  .cat:hover{background:var(--bg-alt)}
+  .cat .num{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.14em}
+  .cat .name{font-variation-settings:'wdth' 115;font-weight:800;font-size:19px;text-transform:uppercase}
+  .cat .arrow{position:absolute;right:24px;top:50%;transform:translateY(-50%);color:var(--grena);font-size:18px;opacity:0;transition:opacity .2s,transform .2s}
+  .cat:hover .arrow{opacity:1;transform:translate(4px,-50%)}
+
+  /* ---------- section heads ---------- */
+  section{padding:88px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,44px);margin-top:12px}
+  .sec-link{
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    border-bottom:1.5px solid var(--grena);padding-bottom:3px;white-space:nowrap;color:var(--grena);
+  }
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .card{
+    background:var(--bg);padding:26px 24px 24px;position:relative;
+    display:flex;flex-direction:column;transition:background .2s;
+  }
+  .card:hover{background:var(--bg-alt)}
+  .badge{
+    position:absolute;top:16px;left:16px;z-index:2;
+    font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 9px;border-radius:var(--radius);
+  }
+  .badge-oficial{background:var(--grena);color:#fff}
+  .badge-novo{background:var(--court);color:var(--ink)}
+  .card-art{height:190px;display:grid;place-items:center;margin-bottom:20px}
+  .card-art svg{height:150px;width:auto;transition:transform .25s ease}
+  .card:hover .card-art svg{transform:translateY(-5px)}
+  .card h3{font-variation-settings:'wdth' 110;font-weight:740;font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+  .card .cat-label{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:4px 0 14px}
+  .card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .card .price{font-size:15.5px}
+  .add-btn{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;
+    border:1.5px solid var(--ink);padding:8px 13px;border-radius:var(--radius);
+    transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .add-btn:hover{background:var(--grena);border-color:var(--grena);color:#fff}
+
+  /* ---------- official banner ---------- */
+  .official{
+    background:var(--grena-deep);color:#fff;position:relative;overflow:hidden;
+  }
+  .official .court-lines{position:absolute;inset:0;opacity:.16;pointer-events:none}
+  .official-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .official .eyebrow{color:var(--court)}
+  .official h2{font-size:clamp(34px,4.6vw,58px);margin:16px 0 20px;color:#fff}
+  .official p{color:rgba(255,255,255,.72);max-width:440px;margin-bottom:32px;font-size:16px}
+  .official .btn-primary{background:var(--court);color:var(--ink)}
+  .official .btn-primary:hover{background:#F5CB52;transform:translateY(-1px)}
+  .official-art{display:grid;place-items:center}
+  .official-art svg{width:75%;max-width:360px}
+
+  /* ---------- trust bar ---------- */
+  .trust{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .trust-item{padding:36px 28px;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:none}
+  .trust-item .t-icon{color:var(--grena);margin-bottom:14px}
+  .trust-item h4{font-variation-settings:'wdth' 110;font-weight:750;font-size:14.5px;text-transform:uppercase;margin-bottom:6px}
+  .trust-item p{font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* ---------- newsletter / footer ---------- */
+  .news{padding:96px 0;text-align:center}
+  .news h2{font-size:clamp(30px,4vw,50px);margin:14px auto 16px;max-width:680px}
+  .news p{color:var(--muted);max-width:460px;margin:0 auto 34px}
+  .news-form{display:flex;max-width:460px;margin:0 auto;gap:10px}
+  .news-form input{
+    flex:1;font:inherit;font-size:14px;padding:14px 18px;
+    border:1.5px solid var(--ink);border-radius:var(--radius);background:transparent;
+  }
+  .news-form input:focus{outline:2px solid var(--grena);outline-offset:2px}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.78);padding:64px 0 32px;font-size:13.5px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .foot-grid h5{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:#fff;margin-bottom:16px;
+  }
+  .foot-grid a{display:block;padding:4px 0;transition:color .2s}
+  .foot-grid a:hover{color:var(--court)}
+  .foot-brand .logo-mark{border-color:#fff;color:#fff;margin-bottom:14px}
+  .foot-brand p{max-width:260px;color:rgba(255,255,255,.55);font-size:13px}
+  .foot-base{
+    border-top:1px solid rgba(255,255,255,.14);padding-top:24px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.45);
+  }
+
+  /* ---------- whatsapp float ---------- */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:54px;height:54px;border-radius:50%;
+    background:#25D366;display:grid;place-items:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.22);
+    transition:transform .15s;
+  }
+  .wa-float:hover{transform:scale(1.07)}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;padding:56px 0 64px}
+    .hero-card{max-width:480px}
+    .cats-grid{grid-template-columns:repeat(2,1fr)}
+    .cat:nth-child(3){border-left:none}
+    .cat{border-top:1px solid var(--line)}
+    .cat:nth-child(-n+2){border-top:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .official-grid{grid-template-columns:1fr}
+    .trust-grid{grid-template-columns:repeat(2,1fr)}
+    .trust-item:nth-child(3){border-left:none}
+    .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    section{padding:64px 0}
+    .grid{grid-template-columns:1fr}
+    .cats-grid{grid-template-columns:1fr}
+    .cat{border-left:none}
+    .cat:nth-child(-n+2){border-top:none}
+    .cat:not(:first-child){border-top:1px solid var(--line)}
+    .trust-grid{grid-template-columns:1fr}
+    .trust-item{border-left:none;border-top:1px solid var(--line)}
+    .trust-item:first-child{border-top:none}
+    .news-form{flex-direction:column}
+    .hero-meta{flex-wrap:wrap;gap:18px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Frete grátis em Guarulhos acima de <strong>R$ 199</strong> · Parcele em até 3x sem juros</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Juve Shop Guarulhos — início">
+      <span class="logo-mark">J</span>
+      <span class="logo-type">Juve<span>Shop</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#produtos">Lançamentos</a>
+      <a href="#categorias">Futsal</a>
+      <a href="#categorias">Futebol</a>
+      <a href="#categorias">Treino</a>
+      <a href="#oficial">Linha Oficial</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+      <button class="cart-btn" aria-label="Abrir sacola de compras">
+        Sacola <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <svg class="hero-court" viewBox="0 0 1240 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#6E1423" stroke-opacity=".14" stroke-width="2">
+      <circle cx="620" cy="280" r="170"/>
+      <line x1="620" y1="-40" x2="620" y2="600"/>
+      <rect x="-120" y="120" width="280" height="320" rx="2"/>
+      <rect x="1080" y="120" width="280" height="320" rx="2"/>
+      <path d="M160 120 A 160 160 0 0 1 160 440"/>
+      <path d="M1080 120 A 160 160 0 0 0 1080 440"/>
+    </g>
+    <circle cx="620" cy="280" r="5" fill="#6E1423" fill-opacity=".18"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Loja oficial · Juventus Guarulhos</span>
+      <h1 class="display">O jogo começa<br>no <em>vestiário</em>.</h1>
+      <p>Uniformes oficiais, bolas, chuteiras e equipamento de treino para quem leva o esporte a sério — da escolinha à quadra principal.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#produtos">Ver lançamentos</a>
+        <a class="btn btn-ghost" href="#oficial">Manto oficial 2026</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>+1.200</b>atletas vestidos</div>
+        <div><b>24h</b>envio Guarulhos</div>
+        <div><b>3x</b>sem juros</div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <span class="tag">Lançamento</span>
+      <!-- Camisa oficial — line art -->
+      <svg viewBox="0 0 300 280" aria-label="Ilustração da camisa oficial Juventus Guarulhos">
+        <g fill="none" stroke="#6E1423" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M105 38 L60 62 L34 122 L72 142 L80 118 L80 248 L220 248 L220 118 L228 142 L266 122 L240 62 L195 38 C 188 58 162 64 150 64 C 138 64 112 58 105 38 Z"/>
+          <path d="M105 38 C 112 58 138 64 150 64 C 162 64 188 58 195 38" stroke-width="3.5"/>
+          <line x1="116" y1="100" x2="116" y2="248" stroke-opacity=".35" stroke-width="3"/>
+          <line x1="150" y1="100" x2="150" y2="248" stroke-opacity=".35" stroke-width="3"/>
+          <line x1="184" y1="100" x2="184" y2="248" stroke-opacity=".35" stroke-width="3"/>
+        </g>
+        <circle cx="116" cy="86" r="11" fill="none" stroke="#E8B931" stroke-width="3.5"/>
+        <text x="150" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="64" fill="#6E1423" opacity=".92">10</text>
+      </svg>
+      <div class="hero-card-info">
+        <h3>Camisa Oficial 2026<small>Grená · Home · P ao GG</small></h3>
+        <div class="price">R$ 149,90<small>ou 3x de R$ 49,97</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<div class="cats" id="categorias">
+  <div class="wrap cats-grid">
+    <a class="cat" href="#produtos"><span class="num">01</span><span class="name">Futsal</span><span class="arrow">→</span></a>
+    <a class="cat" href="#produtos"><span class="num">02</span><span class="name">Futebol</span><span class="arrow">→</span></a>
+    <a class="cat" href="#produtos"><span class="num">03</span><span class="name">Treino</span><span class="arrow">→</span></a>
+    <a class="cat" href="#produtos"><span class="num">04</span><span class="name">Acessórios</span><span class="arrow">→</span></a>
+  </div>
+</div>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="produtos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Destaques da temporada</span>
+        <h2 class="display">Equipamento de titular</h2>
+      </div>
+      <a class="sec-link" href="#">Ver catálogo completo →</a>
+    </div>
+
+    <div class="grid">
+
+      <!-- 1. Camisa oficial -->
+      <article class="card reveal">
+        <span class="badge badge-oficial">Oficial</span>
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M70 26 L40 42 L23 82 L48 95 L54 79 L54 166 L146 166 L146 79 L152 95 L177 82 L160 42 L130 26 C 125 39 108 44 100 44 C 92 44 75 39 70 26 Z"/>
+            </g>
+            <text x="100" y="122" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="42" fill="#6E1423">10</text>
+            <circle cx="74" cy="60" r="7" fill="none" stroke="#E8B931" stroke-width="2.6"/>
+          </svg>
+        </div>
+        <h3>Camisa Oficial Juventus 2026</h3>
+        <p class="cat-label">Linha oficial · Dry-fit</p>
+        <div class="card-foot">
+          <div class="price">R$ 149,90<small>3x de R$ 49,97</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 2. Bola futsal -->
+      <article class="card reveal">
+        <span class="badge badge-novo">Novo</span>
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="100" cy="95" r="62"/>
+              <path d="M100 70 L124 87 L115 115 L85 115 L76 87 Z"/>
+              <path d="M100 70 L100 34"/>
+              <path d="M124 87 L156 76"/>
+              <path d="M115 115 L138 143"/>
+              <path d="M85 115 L62 143"/>
+              <path d="M76 87 L44 76"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Bola Futsal Pro Max 500</h3>
+        <p class="cat-label">Futsal · Quadra</p>
+        <div class="card-foot">
+          <div class="price">R$ 119,90<small>3x de R$ 39,97</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 3. Chuteira -->
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M36 120 C 36 96 52 78 74 74 L 96 70 C 112 67 122 76 130 88 C 138 100 150 108 166 110 L 170 110 L 170 132 L 36 132 Z"/>
+              <line x1="36" y1="142" x2="170" y2="142"/>
+              <path d="M88 76 L96 92 M104 73 L112 89 M120 78 L127 92" stroke-opacity=".5" stroke-width="2.8"/>
+              <path d="M52 142 L52 150 M76 142 L76 150 M100 142 L100 150 M124 142 L124 150 M148 142 L148 150" stroke-width="2.8"/>
+            </g>
+            <circle cx="58" cy="112" r="6" fill="none" stroke="#E8B931" stroke-width="2.6"/>
+          </svg>
+        </div>
+        <h3>Chuteira Quadra Velox</h3>
+        <p class="cat-label">Futsal · 34 ao 44</p>
+        <div class="card-foot">
+          <div class="price">R$ 229,90<small>3x de R$ 76,63</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 4. Kit treino -->
+      <article class="card reveal">
+        <span class="badge badge-novo">Novo</span>
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M58 22 L36 34 L24 64 L42 73 L47 61 L47 118 L113 118 L113 61 L118 73 L136 64 L124 34 L102 22 C 98 32 86 36 80 36 C 74 36 62 32 58 22 Z"/>
+              <path d="M64 132 L64 168 L88 168 L96 144 L104 168 L128 168 L128 132 Z"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Kit Treino Dry-Fit</h3>
+        <p class="cat-label">Treino · Camisa + short</p>
+        <div class="card-foot">
+          <div class="price">R$ 99,90<small>3x de R$ 33,30</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 5. Meião -->
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M82 26 L126 26 L126 104 C 126 118 136 124 146 132 C 158 141 160 158 148 166 C 136 174 118 170 110 158 L 86 122 C 83 117 82 112 82 106 Z"/>
+              <line x1="82" y1="44" x2="126" y2="44"/>
+              <line x1="82" y1="58" x2="126" y2="58" stroke-opacity=".45" stroke-width="2.8"/>
+              <line x1="82" y1="70" x2="126" y2="70" stroke-opacity=".45" stroke-width="2.8"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Meião de Compressão Pro</h3>
+        <p class="cat-label">Treino · Antiderrapante</p>
+        <div class="card-foot">
+          <div class="price">R$ 39,90<small>unidade</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 6. Mochila -->
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="56" y="52" width="88" height="112" rx="16"/>
+              <path d="M76 52 C 76 36 86 26 100 26 C 114 26 124 36 124 52"/>
+              <path d="M56 100 L144 100"/>
+              <rect x="76" y="116" width="48" height="32" rx="6" stroke-opacity=".55" stroke-width="2.8"/>
+            </g>
+            <circle cx="100" cy="78" r="7" fill="none" stroke="#E8B931" stroke-width="2.6"/>
+          </svg>
+        </div>
+        <h3>Mochila Atleta 30L</h3>
+        <p class="cat-label">Acessórios · Porta-chuteira</p>
+        <div class="card-foot">
+          <div class="price">R$ 159,90<small>3x de R$ 53,30</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 7. Caneleira -->
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M78 30 C 102 22 122 26 128 44 C 134 64 132 116 120 144 C 113 160 96 166 84 156 C 70 144 64 96 66 62 C 67 46 70 33 78 30 Z"/>
+              <path d="M84 56 C 96 52 106 54 110 62" stroke-opacity=".5" stroke-width="2.8"/>
+              <path d="M82 86 C 96 82 108 84 113 92" stroke-opacity=".5" stroke-width="2.8"/>
+              <path d="M82 116 C 94 112 104 114 109 120" stroke-opacity=".5" stroke-width="2.8"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Caneleira Shield Júnior</h3>
+        <p class="cat-label">Futsal · Infantil</p>
+        <div class="card-foot">
+          <div class="price">R$ 49,90<small>par</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+      <!-- 8. Garrafa -->
+      <article class="card reveal">
+        <div class="card-art">
+          <svg viewBox="0 0 200 190" aria-hidden="true">
+            <g fill="none" stroke="#6E1423" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="86" y="22" width="28" height="16" rx="4"/>
+              <path d="M82 38 L118 38 L122 60 C 126 70 128 80 128 92 L128 150 C 128 160 120 168 110 168 L90 168 C 80 168 72 160 72 150 L72 92 C 72 80 74 70 78 60 Z"/>
+              <line x1="72" y1="104" x2="128" y2="104" stroke-opacity=".5" stroke-width="2.8"/>
+              <line x1="72" y1="132" x2="128" y2="132" stroke-opacity=".5" stroke-width="2.8"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Garrafa Squeeze Térmica 1L</h3>
+        <p class="cat-label">Acessórios · Inox</p>
+        <div class="card-foot">
+          <div class="price">R$ 59,90<small>unidade</small></div>
+          <button class="add-btn" onclick="addToCart(this)">+ Sacola</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFICIAL LINE BANNER ============ -->
+<section class="official" id="oficial">
+  <svg class="court-lines" viewBox="0 0 1240 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="2">
+      <circle cx="980" cy="240" r="190"/>
+      <line x1="980" y1="-20" x2="980" y2="500"/>
+      <circle cx="980" cy="240" r="5" fill="#fff"/>
+    </g>
+  </svg>
+  <div class="wrap official-grid">
+    <div>
+      <span class="eyebrow">Linha oficial do clube</span>
+      <h2 class="display">Vista o manto.<br>Defenda a quadra.</h2>
+      <p>A coleção oficial 2026 do Juventus Guarulhos: o mesmo uniforme dos atletas da escolinha e das equipes de competição, agora disponível para a torcida.</p>
+      <a class="btn btn-primary" href="#produtos">Garantir o meu</a>
+    </div>
+    <div class="official-art">
+      <svg viewBox="0 0 300 280" aria-label="Camisa oficial em destaque">
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M105 38 L60 62 L34 122 L72 142 L80 118 L80 248 L220 248 L220 118 L228 142 L266 122 L240 62 L195 38 C 188 58 162 64 150 64 C 138 64 112 58 105 38 Z"/>
+          <path d="M105 38 C 112 58 138 64 150 64 C 162 64 188 58 195 38" stroke-width="3.5"/>
+        </g>
+        <circle cx="116" cy="86" r="11" fill="none" stroke="#E8B931" stroke-width="3.5"/>
+        <text x="150" y="186" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="64" fill="#E8B931">26</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <svg class="t-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="14" height="12" rx="1"/><path d="M15 9h4l3 4v5h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <h4>Entrega expressa</h4>
+      <p>Envio em até 24h para Guarulhos e região metropolitana de SP.</p>
+    </div>
+    <div class="trust-item">
+      <svg class="t-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <h4>3x sem juros</h4>
+      <p>Pix com 5% de desconto ou cartão em até 3 parcelas sem juros.</p>
+    </div>
+    <div class="trust-item">
+      <svg class="t-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><polyline points="3 4 3 12 11 12" transform="translate(-1,-1) scale(0.9)"/><path d="M3 3v6h6"/></svg>
+      <h4>Troca fácil</h4>
+      <p>Primeira troca de tamanho grátis em até 30 dias após a compra.</p>
+    </div>
+    <div class="trust-item">
+      <svg class="t-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <h4>Produto oficial</h4>
+      <p>Itens licenciados pelo clube — parte da venda apoia a escolinha.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news">
+  <div class="wrap">
+    <span class="eyebrow">Fique por dentro</span>
+    <h2 class="display">Lançamentos antes de todo mundo</h2>
+    <p>Cadastre seu e-mail e receba pré-vendas, drops exclusivos e cupons da loja oficial.</p>
+    <div class="news-form">
+      <input type="email" placeholder="seu@email.com" aria-label="Seu e-mail">
+      <button class="btn btn-primary" onclick="subscribe(this)">Cadastrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-mark">J</span>
+        <p>Juve Shop Guarulhos — a loja oficial de artigos esportivos do Juventus Guarulhos. Da escolinha para a quadra.</p>
+      </div>
+      <div>
+        <h5>Loja</h5>
+        <a href="#categorias">Futsal</a>
+        <a href="#categorias">Futebol</a>
+        <a href="#categorias">Treino</a>
+        <a href="#categorias">Acessórios</a>
+      </div>
+      <div>
+        <h5>Ajuda</h5>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Guia de tamanhos</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Fale conosco</a>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <a href="https://wa.me/5511900000000">WhatsApp</a>
+        <a href="#">@juveshopguarulhos</a>
+        <a href="#">Guarulhos · SP</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Juve Shop Guarulhos · CNPJ 00.000.000/0001-00</span>
+      <span>Pix · Cartão · Boleto</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511900000000" aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.4z"/>
+  </svg>
+</a>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Cart demo
+  let cart = 0;
+  function addToCart(btn) {
+    cart++;
+    document.getElementById('cartCount').textContent = cart;
+    const old = btn.textContent;
+    btn.textContent = '✓ Adicionado';
+    btn.style.background = 'var(--grena)';
+    btn.style.borderColor = 'var(--grena)';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 1400);
+  }
+
+  // Newsletter demo
+  function subscribe(btn) {
+    const input = btn.parentElement.querySelector('input');
+    if (!input.value.includes('@')) { input.focus(); return; }
+    btn.textContent = '✓ Cadastrado';
+    input.value = '';
+    setTimeout(() => btn.textContent = 'Cadastrar', 2000);
+  }
+</script>
+
+</body>
+</html>
